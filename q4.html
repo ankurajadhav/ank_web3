@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Rectangle Area</title>
+    <script>
+        function calculateArea() {
+            var length = 10;
+            var width = 5;
+
+            var areaInt = length * width;
+
+            length = 10.5;
+            width = 5.2;
+
+            var areaFloat = length * width;
+
+            document.getElementById("result").innerHTML =
+                "Area using integers: " + areaInt + "<br>" +
+                "Area using floating-point numbers: " + areaFloat;
+        }
+    </script>
+</head>
+<body>
+
+    <h2>Ankur Anil Jadhav</h2>
+    <h3>Reg No: 24BDS0162</h3>
+
+    <h2>Rectangle Area Calculator</h2>
+
+    <button onclick="calculateArea()">Calculate Area</button>
+
+    <p id="result"></p>
+
+</body>
+</html>

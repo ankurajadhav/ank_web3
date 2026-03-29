@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Information System</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f0f0f0;
+        }
+        h2, h3 {
+            text-align: center;
+        }
+        form {
+            background: white;
+            padding: 15px;
+            width: 300px;
+            margin: auto;
+            border-radius: 10px;
+        }
+        table {
+            margin: 20px auto;
+            border-collapse: collapse;
+            width: 60%;
+        }
+        table, th, td {
+            border: 1px solid black;
+            padding: 8px;
+            text-align: center;
+        }
+        button {
+            margin: 5px;
+        }
+    </style>
+
+    <script>
+        var students = [];
+
+        function Student(name, age, course) {
+            this.name = name;
+            this.age = age;
+            this.course = course;
+
+            this.getDetails = function() {
+                return this.name + " | " + this.age + " | " + this.course;
+            };
+        }
+
+        function addStudent(btn) {
+            var form = btn.form;
+
+            var name = form.elements["name"].value;
+            var age = form.elements["age"].value;
+            var course = form.elements["course"].value;
+
+            var student = new Student(name, age, course);
+
+            students.push(student);
+
+            displayStudents();
+
+            form.reset();
+            form.elements["name"].focus();
+        }
+
+        function displayStudents() {
+            var table = "<tr><th>Name</th><th>Age</th><th>Course</th></tr>";
+
+            for (var i = 0; i < students.length; i++) {
+                table += "<tr>" +
+                         "<td>" + students[i].name + "</td>" +
+                         "<td>" + students[i].age + "</td>" +
+                         "<td>" + students[i].course + "</td>" +
+                         "</tr>";
+            }
+
+            document.getElementById("output").innerHTML = table;
+        }
+    </script>
+</head>
+
+<body>
+
+    <h2>Ankur Anil Jadhav</h2>
+    <h3>Reg No: 24BDS0162</h3>
+
+    <h2>Student Information System</h2>
+
+    <form>
+        Name: <input type="text" name="name"><br><br>
+        Age: <input type="number" name="age"><br><br>
+        Course:
+        <select name="course">
+            <option value="BCA">BCA</option>
+            <option value="BDS">BDS</option>
+            <option value="MCA">MCA</option>
+        </select><br><br>
+
+        <button type="button" onclick="addStudent(this)">Add Student</button>
+        <button type="reset">Reset</button>
+    </form>
+
+    <table id="output"></table>
+
+</body>
+</html>

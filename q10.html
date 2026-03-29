@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Checkbox Selection Counter</title>
+    <script>
+        function showSelection() {
+            var checkboxes = document.getElementsByName("subject");
+            var selectedSubjects = [];
+            var count = 0;
+
+            for (var i = 0; i < checkboxes.length; i++) {
+                if (checkboxes[i].checked) {
+                    selectedSubjects.push(checkboxes[i].value);
+                    count++;
+                }
+            }
+
+            document.getElementById("output").innerHTML =
+                "Selected Subjects: " + selectedSubjects.join(", ") + "<br>" +
+                "Total Selected: " + count;
+        }
+    </script>
+</head>
+<body>
+
+    <h2>Ankur Anil Jadhav</h2>
+    <h3>Reg No: 24BDS0162</h3>
+
+    <h2>Select Subjects</h2>
+
+    <input type="checkbox" name="subject" value="Math"> Math<br>
+    <input type="checkbox" name="subject" value="Science"> Science<br>
+    <input type="checkbox" name="subject" value="English"> English<br>
+    <input type="checkbox" name="subject" value="Computer"> Computer<br><br>
+
+    <button onclick="showSelection()">Show Selection</button>
+
+    <p id="output"></p>
+
+</body>
+</html>

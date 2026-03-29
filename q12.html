@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Job Skills Form</title>
+    <script>
+        function validateSkills() {
+            var skills = document.getElementsByName("skill");
+            var selectedSkills = [];
+
+            for (var i = 0; i < skills.length; i++) {
+                if (skills[i].checked) {
+                    selectedSkills.push(skills[i].value);
+                }
+            }
+
+            var output = "";
+
+            if (selectedSkills.length < 3) {
+                output = "Error: Please select at least 3 skills.";
+            } else {
+                output = "Selected Skills: " + selectedSkills.join(", ");
+            }
+
+            document.getElementById("result").innerHTML = output;
+        }
+    </script>
+</head>
+<body>
+
+    <h2>Ankur Anil Jadhav</h2>
+    <h3>Reg No: 24BDS0162</h3>
+
+    <h2>Select Your Job Skills</h2>
+
+    <form onsubmit="return false;">
+        <input type="checkbox" name="skill" value="Java"> Java<br>
+        <input type="checkbox" name="skill" value="Python"> Python<br>
+        <input type="checkbox" name="skill" value="JavaScript"> JavaScript<br>
+        <input type="checkbox" name="skill" value="SQL"> SQL<br>
+        <input type="checkbox" name="skill" value="C++"> C++<br><br>
+
+        <button type="button" onclick="validateSkills()">Submit</button>
+    </form>
+
+    <p id="result"></p>
+
+</body>
+</html>

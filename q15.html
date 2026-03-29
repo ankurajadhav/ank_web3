@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Font Customization Tool</title>
+    <script>
+        function updateFont() {
+            var text = document.getElementById("message");
+
+            var size = document.getElementById("size").value;
+            var color = document.getElementById("color").value;
+            var bg = document.getElementById("bgcolor").value;
+
+            text.style.fontSize = size + "px";
+            text.style.color = color;
+            text.style.backgroundColor = bg;
+        }
+    </script>
+</head>
+<body>
+
+    <h2>Ankur Anil Jadhav</h2>
+    <h3>Reg No: 24BDS0162</h3>
+
+    <h2>Font Customization Tool</h2>
+
+    <p id="message">Customize this text</p>
+
+    <fieldset>
+        <legend>Controls</legend>
+
+        Font Size:
+        <input type="range" id="size" min="10" max="50" value="20" oninput="updateFont()"><br><br>
+
+        Text Color:
+        <input type="color" id="color" oninput="updateFont()"><br><br>
+
+        Background Color:
+        <input type="color" id="bgcolor" oninput="updateFont()"><br><br>
+
+    </fieldset>
+
+</body>
+</html>

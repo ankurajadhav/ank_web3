@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Overlapping Image Gallery</title>
+    <style>
+        .container {
+            position: relative;
+            width: 500px;
+            height: 350px;
+            margin: auto;
+        }
+
+        .imgBox {
+            position: absolute;
+            width: 220px;
+            height: 160px;
+            cursor: pointer;
+            border: 2px solid black;
+        }
+
+        #img1 { top: 20px; left: 20px; }
+        #img2 { top: 80px; left: 120px; }
+        #img3 { top: 140px; left: 220px; }
+    </style>
+
+    <script>
+        var topIndex = 1;
+
+        function bringToFront(img) {
+            img.style.zIndex = ++topIndex;
+        }
+    </script>
+</head>
+<body>
+
+    <h2>Ankur Anil Jadhav</h2>
+    <h3>Reg No: 24BDS0162</h3>
+
+    <h2>Overlapping Image Gallery</h2>
+
+    <div class="container">
+        <img id="img1" class="imgBox"
+             src="https://images.unsplash.com/photo-1506744038136-46273834b3fb"
+             onclick="bringToFront(this)">
+
+        <img id="img2" class="imgBox"
+             src="https://images.unsplash.com/photo-1492724441997-5dc865305da7"
+             onclick="bringToFront(this)">
+
+        <img id="img3" class="imgBox"
+             src="https://images.unsplash.com/photo-1501785888041-af3ef285b470"
+             onclick="bringToFront(this)">
+    </div>
+
+</body>
+</html>

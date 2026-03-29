@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>While Loop Example</title>
+    <script>
+        function printNumbers() {
+            var n = parseInt(document.getElementById("num").value);
+            var i = 1;
+            var output = "";
+
+            while (i <= n) {
+                output += i + " ";
+                i++;
+            }
+
+            document.getElementById("result").innerHTML = output;
+        }
+    </script>
+</head>
+<body>
+
+    <h2>Ankur Anil Jadhav</h2>
+    <h3>Reg No: 24BDS0162</h3>
+
+    <h2>Print Numbers from 1 to N</h2>
+
+    Enter N: <input type="text" id="num"><br><br>
+
+    <button onclick="printNumbers()">Print</button>
+
+    <p id="result"></p>
+
+</body>
+</html>
